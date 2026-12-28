@@ -5,5 +5,4 @@ title: About
 
 ## About
 
-- First thing
-- Second thing
+WIP
