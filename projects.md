@@ -2,8 +2,8 @@
 
 ## Bachelors dissertaiton
 
-[Bachelors project dissertaion(PDF)](projects/Bachelors_dissertaiton.pdf)
+[Bachelors project dissertaion(PDF)](Projects/Bachelors_dissertaiton.pdf)
 
 ## Masters dissertation
 
-[Masters project dissertaion(PDF)](projects/Masters_dissertation.pdf)
+[Masters project dissertaion(PDF)](Projects/Masters_dissertation.pdf)
