@@ -1,3 +1,8 @@
+---
+layout: page
+title: Education
+---
+
 # Education
 
 ## MSc Artificial Intelligence, Distinction

@@ -1,3 +1,8 @@
+---
+layout: page
+title: Key Skills
+---
+
 # Key Skills
 
 ## Technical
