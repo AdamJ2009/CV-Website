@@ -3,8 +3,6 @@ layout: page
 title: Education
 ---
 
-# Education
-
 ## MSc Artificial Intelligence, Distinction
 **Oxford Brookes University** | *2026*
 

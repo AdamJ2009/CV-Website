@@ -2,7 +2,6 @@
 layout: page
 title: Work Experiance
 ---
-# Work Experiance
 
 ## Graduate Software Engineer
 **Alces Software** | *July 2026 – Present*

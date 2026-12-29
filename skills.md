@@ -3,8 +3,6 @@ layout: page
 title: Key Skills
 ---
 
-# Key Skills
-
 ## Technical
 - **Programming:** Python, Ruby, Java, JavaScript, TypeScript and C++, with an understanding of object-oriented programming
 - **High-performance computing:** Experience with HPC clusters, Slurm, and telemetry monitoring and prediction
