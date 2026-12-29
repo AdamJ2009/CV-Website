@@ -24,6 +24,3 @@ I have a keen interest in travelling and learning about the history and culture 
 <!-- [Work Projects](work.md) -->
 <!-- Add this once a independent project is completed-->
 <!-- [Independent Projects](projects.md) -->
-
-## Contact me
-[Contact Me](contact.md)
