@@ -1,2 +1,8 @@
 title: Adam Jacobs
 theme: minima
+
+header_pages:
+  - education.md
+  - work_experiance.md
+  - skills.md
+  - dissertations.md
