@@ -1,6 +1,13 @@
+---
+layout: page
+title: University Projects
+---
+
 # University projects
 
 Here is a demonstration of both my bachelors and masters disertations in university, showcasing marked skills in programming. These were done for my final grade in both my bachelors and my masters dissertations.
+
+These were completed at Oxford Brookes University Headington Hill Campus.
 
 ## Bachelors dissertaiton
 
