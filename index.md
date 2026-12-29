@@ -13,7 +13,7 @@ I have a keen interest in travelling and learning about the history and culture 
 ## More information
 [Work Experiance](work_experiance.md)
 
-[Education](educuation.md)
+[Education](education.md)
 
 [Key Skills](key_skills.md)
 
