@@ -11,7 +11,7 @@ I am a graduate software engineer with a bachelor's and master's degree in artif
 I have a keen interest in travelling and learning about the history and culture of the places I travel to. I am also keen on the high arts, such as theatre and literature. I also have a keen interest in figuring out how things work and solving many complex problems.
 
 ## More information
-[Work Experience](work_experience,.md)
+[Work Experience](work_experience.md)
 
 [Education](education.md)
 
