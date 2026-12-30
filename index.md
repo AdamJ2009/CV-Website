@@ -7,8 +7,13 @@ title: Welcome
 
 I am a graduate software engineer with a bachelor's and master's degree in artificial intelligence, and an interest in AI, robotics, and HPC clusters. I have an enjoyment of creating useful software for AI skills to help with productivity in managing these systems, including filling key gaps in existing systems and making it easier to gain full capacity out of an HPC cluster. I have also got an interest in making robots useful as per my dissertation projects, and now believe with HPC and AI, these robots could be made more efficient. I also hold a keen interest in making open source software to make deployment and fixing issues easier for most users.
 
-## Interests
-I have a keen interest in travelling and learning about the history and culture of the places I travel to. I am also keen on the high arts, such as theatre and literature. I also have a keen interest in figuring out how things work and solving many complex problems.
+## My work
+[University Dissertations](dissertations.md)
+
+<!-- Add this once work projects translated-->
+<!-- [Work Projects](work.md) -->
+<!-- Add this once a independent project is completed-->
+<!-- [Independent Projects](projects.md) -->
 
 ## More information
 [Work Experience](work_experience.md)
@@ -17,10 +22,5 @@ I have a keen interest in travelling and learning about the history and culture 
 
 [Key Skills](skills.md)
 
-## My work
-[University Dissertations](dissertations.md)
-
-<!-- Add this once work projects translated-->
-<!-- [Work Projects](work.md) -->
-<!-- Add this once a independent project is completed-->
-<!-- [Independent Projects](projects.md) -->
+## Interests
+I have a keen interest in travelling and learning about the history and culture of the places I travel to. I am also keen on the high arts, such as theatre and literature. I also have a keen interest in figuring out how things work and solving many complex problems.
