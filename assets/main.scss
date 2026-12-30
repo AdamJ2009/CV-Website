@@ -16,6 +16,16 @@ body { line-height: 1.65; }
   border-bottom: 1px solid #e5e7eb;
 }
 
+.site-title::before {
+    content: "";
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    vertical-align: middle;
+    background: url("/assets/Logo-Transparaent.png") center / contain no-repeat;
+  }
+
 .site-title, .site-title:visited { font-weight: 700; color: $brand-color; }
 
 .page-content {
