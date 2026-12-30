@@ -28,7 +28,7 @@ While the Cozmo robots could navigate the maze as required, there were unsucessf
 
 ### Read the full dissertation
 
-[Bachelor’s project dissertation (PDF)](Projects/Bachelors_dissertaiton.pdf)
+[Bachelor’s project dissertation (PDF)](Projects/Bachelors_dissertation.pdf)
 
 ### GitHub link
 
