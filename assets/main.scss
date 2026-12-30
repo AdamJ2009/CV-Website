@@ -1,25 +1,17 @@
+---
+---
 
----
----
+// Theme settings: these go BEFORE the import
+$background-color: #ffffff;
+$text-color: #222222;
+$brand-color: #1f6fb2;      // links
+$base-font-family: Georgia, serif;
+$base-font-size: 17px;
+$content-width: 900px;
 
 @import "minima";
 
-body {
-  line-height: 1.7;
-}
-
-.site-header {
-  border-top: 4px solid #1f4e79;
-}
-
-h1, h2, h3 {
-  color: #1f4e79;
-}
-
-a, a:visited {
-  color: #1f6fb2;
-}
-
-img, video, iframe {
-  max-width: 100%;
-}
+// Your own styles: these go AFTER the import
+h1, h2, h3 { color: #1f4e79; }
+.site-header { border-top: 4px solid #1f4e79; }
+.site-footer { text-align: center; }

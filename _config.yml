@@ -3,6 +3,6 @@ theme: minima
 
 header_pages:
   - education.md
-  - work_experiance.md
+  - work_experience.md
   - skills.md
   - dissertations.md
