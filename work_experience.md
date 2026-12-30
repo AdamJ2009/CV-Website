@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Work Experiance
+title: Work Experience
 ---
 
 ## Graduate Software Engineer

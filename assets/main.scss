@@ -32,3 +32,10 @@ body { line-height: 1.65; }
 }
 
 .site-footer { text-align: center; font-size: 14px; }
+
+.page-content {
+    .post-title { font-size: 34px; }
+    .post-content h2 { font-size: 24px; }
+    .post-content h3 { font-size: 19px; }
+    iframe { border: 0; }
+  }
