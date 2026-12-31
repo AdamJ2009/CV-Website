@@ -99,3 +99,15 @@ body { line-height: 1.65; }
     summary { cursor: pointer; font-weight: 600; color: $logo-blue; }
     details[open] summary { margin-bottom: 12px; }
   }
+
+  html { background: #adadad; }
+body { background: transparent; }
+
+.site-header, .site-footer { background: #fff; }
+
+.page-content > .wrapper {
+  background: rgba(255, 255, 255, 0.93);
+  border-radius: 10px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}

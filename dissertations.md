@@ -7,7 +7,8 @@ Here is a demonstration of both my bachelor’s and master’s dissertations at 
 
 These were completed at Oxford Brookes University’s Headington Hill Campus.
 
-## Bachelor’s dissertation
+<details markdown="1" open>
+<summary markdown="span">Bachelor’s dissertation</summary>
 
 My bachelor’s dissertation was a simulation of a cat-and-mouse experiment using Cozmo robots to see how complex behaviours form from simple rules, and to test high-level robotic control systems in a maze that the robots must use visual recognition to navigate.
 
@@ -24,7 +25,7 @@ My bachelor’s dissertation was a simulation of a cat-and-mouse experiment usin
 
 ### Findings
 
-While the Cozmo robots could navigate the maze as required, there were unsucessful at reaching their end goals under the ruleset due to their rigid and random movements, making them incapable ofreaching their end goal. However what was learnt was error correction in the movements, allowing the robots to avoid collisions with the walls generally.
+While the Cozmo robots could navigate the maze as required, they were unsuccessful at reaching their end goals under the ruleset due to their rigid and random movements. However, I learned to apply error correction to their movements, which generally allowed the robots to avoid colliding with the walls.
 
 ### Read the full dissertation
 
@@ -34,7 +35,10 @@ While the Cozmo robots could navigate the maze as required, there were unsucessf
 
 [Bachelor’s dissertation repository](https://github.com/AdamJ2009/Bachelors-Dissertation-Cozmo-Robotics)
 
-## Master’s dissertation
+</details>
+
+<details markdown="1" open>
+<summary markdown="span">Master’s dissertation</summary>
 
 My master’s dissertation involved benchmarking the skills of the ABB YuMi robot platform by having it perform an assembly task of the Cranfield pendulum, a standard benchmark of robotic assembly. This involved the robot having to learn the assembly using YOLO vision detection, and translate coordinates into a strict assembly pattern to see how the robot could assemble using a human-programmed ruleset and expected actions.
 
@@ -51,7 +55,7 @@ My master’s dissertation involved benchmarking the skills of the ABB YuMi robo
 
 ### Findings
 
-The ABB robot was able to accuratley assemble with assistance the cranfield assembly at low speeds, and its internal accuuracy of its servo motors was verifed to real world postitions. However the program had limitations on its object detection due to how the camera was set up, and thus was unable to be 100% accurate in some positions. With camera fixes, the ABB robot could easily assemble the cranfield assembly at human equivelent speeds.
+The ABB robot was able to accurately assemble the Cranfield assembly, with assistance, at low speeds, and its internal accuracy of its servo motors was verified against real-world positions. However the program had limitations on its object detection due to how the camera was set up, and thus was unable to be 100% accurate in some positions. With camera fixes, the ABB robot could easily assemble the Cranfield assembly at human-equivalent speeds.
 
 ### Read the full dissertation
 
@@ -60,3 +64,5 @@ The ABB robot was able to accuratley assemble with assistance the cranfield asse
 ### GitHub link
 
 [Master’s project repository](https://github.com/AdamJ2009/ABB-Cranfield-Assembly)
+
+</details>

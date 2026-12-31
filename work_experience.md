@@ -3,8 +3,8 @@ layout: page
 title: Work Experience
 ---
 
-## Graduate Software Engineer
-**Alces Software** | *July 2026 – Present*
+<details markdown="1" open>
+<summary markdown="span">Graduate Software Engineer, Alces Software (July 2026 – Present)</summary>
 
 Software engineering role working on HPC clusters, building open-source software to help manage Slurm accounting data.
 
@@ -17,10 +17,10 @@ Software engineering role working on HPC clusters, building open-source software
 - Working on projects both individually and with the wider R&D team
 - Working with AI agents and exploring responsible ways to deploy them
 
----
+</details>
 
-## Customer Assistant
-**Marks & Spencer** | *August 2022 – June 2026*
+<details markdown="1">
+<summary markdown="span">Customer Assistant, Marks & Spencer (August 2022 – June 2026)</summary>
 
 Part-time retail role to support my university studies.
 
@@ -30,3 +30,5 @@ Part-time retail role to support my university studies.
 - Operating tills and managing multiple self-checkout units
 - Ensuring the availability and quality of goods in store
 - Carrying out maintenance and cleaning tasks
+
+</details>
