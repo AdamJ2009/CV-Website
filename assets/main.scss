@@ -115,3 +115,19 @@ body { line-height: 1.65; background: #fff; }
     padding-top: 24px;
     padding-bottom: 24px;
   }
+
+  html { background: #fff; }
+  body { background: transparent; }
+  
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse farthest-corner at center,
+      #adadad 0%,
+      #fff 29%,
+      #fff 54%,
+      #adadad 85%);
+  }
