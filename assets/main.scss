@@ -49,3 +49,53 @@ body { line-height: 1.65; }
     .post-content h3 { font-size: 19px; }
     iframe { border: 0; }
   }
+
+  $logo-blue: #0000ad;
+  $logo-red: #ad0000;
+  $logo-green: #00ad00;
+  
+  .site-header {
+    border-top: 5px solid;
+    border-image: linear-gradient(to right,
+      $logo-blue 33%, $logo-red 33% 66%, $logo-green 66%) 1;
+  }
+  .site-title, .site-title:visited { color: $logo-blue; }
+  
+  .page-content {
+    h1, h2 { color: $logo-blue; }
+    h3 { color: $logo-red; }
+    a { color: $logo-blue; }
+    a:hover { color: $logo-red; }
+  
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .card {
+      display: block;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-left: 5px solid $logo-blue;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:nth-child(2) { border-left-color: $logo-red; }
+    .card:nth-child(3) { border-left-color: $logo-green; }
+    .card:hover {
+      text-decoration: none;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+  
+    details {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+    summary { cursor: pointer; font-weight: 600; color: $logo-blue; }
+    details[open] summary { margin-bottom: 12px; }
+  }
