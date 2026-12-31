@@ -58,7 +58,7 @@ if (box) {
     const chords = [];
     fans.forEach(({ ends }) => {
         const last = ends.length - 1;
-        for (let i = 1; i < last / 2; i++) {
+        for (let i = 1; i <= last / 2; i++) {
         chords.push([ends[i], ends[last - i]]);
         }
     });
