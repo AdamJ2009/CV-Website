@@ -27,11 +27,13 @@ My bachelor’s dissertation was a simulation of a cat-and-mouse experiment usin
 
 While the Cozmo robots could navigate the maze as required, they were unsuccessful at reaching their end goals under the ruleset due to their rigid and random movements. However, I learned to apply error correction to their movements, which generally allowed the robots to avoid colliding with the walls.
 
-### Read the full dissertation
+### Further reading
+
+#### Read the full dissertation
 
 [Bachelor’s project dissertation (PDF)](Projects/Bachelors_dissertation.pdf)
 
-### GitHub link
+#### GitHub link
 
 [Bachelor’s dissertation repository](https://github.com/AdamJ2009/Bachelors-Dissertation-Cozmo-Robotics)
 
@@ -57,11 +59,13 @@ My master’s dissertation involved benchmarking the skills of the ABB YuMi robo
 
 The ABB robot was able to accurately assemble the Cranfield assembly, with assistance, at low speeds, and its internal accuracy of its servo motors was verified against real-world positions. However the program had limitations on its object detection due to how the camera was set up, and thus was unable to be 100% accurate in some positions. With camera fixes, the ABB robot could easily assemble the Cranfield assembly at human-equivalent speeds.
 
-### Read the full dissertation
+### Further reading
+
+#### Read the full dissertation
 
 [Master’s project dissertation (PDF)](Projects/Masters_dissertation.pdf)
 
-### GitHub link
+#### GitHub link
 
 [Master’s project repository](https://github.com/AdamJ2009/ABB-Cranfield-Assembly)
 
