@@ -9,7 +9,7 @@ $content-width: 820px;
 
 @import "minima";
 
-body { line-height: 1.65; }
+body { line-height: 1.65; background: #fff; }
 
 .site-header {
   border-top: 4px solid $brand-color;
@@ -100,14 +100,18 @@ body { line-height: 1.65; }
     details[open] summary { margin-bottom: 12px; }
   }
 
-  html { background: #adadad; }
-body { background: transparent; }
-
-.site-header, .site-footer { background: #fff; }
-
-.page-content > .wrapper {
-  background: rgba(255, 255, 255, 0.93);
-  border-radius: 10px;
-  padding-top: 24px;
-  padding-bottom: 24px;
-}
+.page-content {
+    position: relative;
+    min-height: 75vh;
+    padding: 60px 0;
+  }
+  
+  .page-content > .wrapper {
+    position: relative;
+    box-sizing: border-box;
+    width: calc(100% - 48px);
+    background: #fff;
+    border: 2px solid #adadad;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }

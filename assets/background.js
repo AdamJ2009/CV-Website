@@ -1,38 +1,84 @@
-const canvas = document.createElement('canvas');
-canvas.style.cssText =
-  'position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none';
-document.body.prepend(canvas);
 
-// Random shapes, chosen once per page load
-const shapes = Array.from({ length: 5 }, () => {
-  const points = Array.from({ length: 12 }, (_, i) =>
-    (i + Math.random() * 0.6) * Math.PI / 6);
-  const lines = [];
-  points.forEach((a, i) => {
-    lines.push([a, points[(i + 1) % 12]]);               // outline
-    lines.push([a, points[Math.floor(Math.random() * 12)]]); // random chord
-  });
-  return { x: Math.random(), y: Math.random(), r: 0.2 + Math.random() * 0.25, lines };
-});
+const area = document.querySelector('.page-content');
+const box = area && area.querySelector('.wrapper');
 
-function draw() {
-  const w = window.innerWidth, h = window.innerHeight;
-  canvas.width = w;
-  canvas.height = h;
+if (box) {
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'position:absolute;top:0;left:0;pointer-events:none';
+  area.prepend(canvas);
   const ctx = canvas.getContext('2d');
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
-  ctx.lineWidth = 1;
+  const BOUNCES = 8, SPEED = 6;
+  let frame, lastSize;
 
-  shapes.forEach(s => {
-    const r = s.r * Math.max(w, h);
-    ctx.beginPath();
-    s.lines.forEach(([a, b]) => {
-      ctx.moveTo(s.x * w + r * Math.cos(a), s.y * h + r * Math.sin(a));
-      ctx.lineTo(s.x * w + r * Math.cos(b), s.y * h + r * Math.sin(b));
-    });
-    ctx.stroke();
-  });
+  function start() {
+    const W = area.clientWidth, H = area.clientHeight;
+    const size = `${W},${H}`;
+    if (size === lastSize) return;
+    lastSize = size;
+    cancelAnimationFrame(frame);
+    canvas.width = W;
+    canvas.height = H;
+    ctx.strokeStyle = '#adadad';
+
+    const L = box.offsetLeft, T = box.offsetTop;
+    const R = L + box.offsetWidth, B = T + box.offsetHeight;
+
+    // box corner, page corner, edge centre
+    const lines = [
+      [L, T, 0, 0, W / 2, 0],
+      [R, T, W, 0, W, H / 2],
+      [R, B, W, H, W / 2, H],
+      [L, B, 0, H, 0, H / 2]
+    ].flatMap(([x, y, cx, cy, mx, my]) => [
+      { x, y, target: [cx, cy], left: BOUNCES },
+      { x, y, target: [mx, my], left: BOUNCES }
+    ]);
+
+    function step(l) {
+      let nx, ny;
+      if (l.target) {
+        const dx = l.target[0] - l.x, dy = l.target[1] - l.y;
+        const d = Math.hypot(dx, dy);
+        if (d <= SPEED) {
+          [nx, ny] = l.target;
+          l.target = null;
+          const a = Math.random() * Math.PI * 2;
+          l.vx = Math.cos(a) * SPEED;
+          l.vy = Math.sin(a) * SPEED;
+        } else {
+          nx = l.x + dx / d * SPEED;
+          ny = l.y + dy / d * SPEED;
+        }
+      } else {
+        nx = l.x + l.vx;
+        ny = l.y + l.vy;
+        let hit = false;
+        if (nx < 0 || nx > W) { l.vx *= -1; nx = Math.max(0, Math.min(W, nx)); hit = true; }
+        if (ny < 0 || ny > H) { l.vy *= -1; ny = Math.max(0, Math.min(H, ny)); hit = true; }
+        if (nx > L && nx < R && ny > T && ny < B) {
+          if (l.x <= L || l.x >= R) { l.vx *= -1; nx = l.x; }
+          else { l.vy *= -1; ny = l.y; }
+          hit = true;
+        }
+        if (hit) l.left--;
+      }
+      ctx.beginPath();
+      ctx.moveTo(l.x, l.y);
+      ctx.lineTo(nx, ny);
+      ctx.stroke();
+      l.x = nx;
+      l.y = ny;
+    }
+
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function animate() {
+      const active = lines.filter(l => l.left > 0);
+      active.forEach(step);
+      if (active.length && !still) frame = requestAnimationFrame(animate);
+      else if (active.length) animate();
+    }
+    animate();
+  }
+
+  new ResizeObserver(start).observe(area);
 }
-
-draw();
-window.addEventListener('resize', draw);
