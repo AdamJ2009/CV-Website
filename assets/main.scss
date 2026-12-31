@@ -225,4 +225,15 @@ body { line-height: 1.65; background: #fff; }
       pointer-events: none;
     }
   }
+
+  .footer-logo-right {
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background: url("/assets/Logo-Banner(24x16)-Transparent Badge.png") center / contain no-repeat;
+    pointer-events: none;
+  }
   
