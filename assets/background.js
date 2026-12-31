@@ -86,3 +86,70 @@ if (box) {
 
   new ResizeObserver(start).observe(area);
 }
+
+const allLines = waves.flat();
+let pulseFrame;
+
+const PULSE_COLORS = ['#ad0000', '#00ad00', '#0000ad', '#ffffff'];
+const PULSE_MS = 1400;
+
+function pickFour(lines) {
+  const indices = new Set();
+  const count = Math.min(4, lines.length);
+  while (indices.size < count) {
+    indices.add(Math.floor(Math.random() * lines.length));
+  }
+  return [...indices].map((idx, i) => ({
+    seg: lines[idx],
+    color: PULSE_COLORS[i],
+  }));
+}
+
+function startPulse() {
+  cancelAnimationFrame(pulseFrame);
+  if (!allLines.length) return;
+
+  let active = pickFour(allLines);
+  let pulseStart;
+
+  function drawPulse(now) {
+    pulseStart ??= now;
+    const elapsed = now - pulseStart;
+    const t = Math.min(1, elapsed / PULSE_MS);
+    // 0 -> 1 -> 0 smooth pulse
+    const strength = Math.sin(t * Math.PI);
+
+    // Base lines
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = '#adadad';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (const [a, b] of allLines) {
+      ctx.moveTo(...a);
+      ctx.lineTo(...b);
+    }
+    ctx.stroke();
+
+    // 4 colored pulsing lines
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (const { seg: [a, b], color } of active) {
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = 0.15 + 0.85 * strength;
+      ctx.lineWidth = 1 + 2.5 * strength;
+      ctx.beginPath();
+      ctx.moveTo(...a);
+      ctx.lineTo(...b);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    if (t >= 1) {
+      active = pickFour(allLines);
+      pulseStart = now;
+    }
+    pulseFrame = requestAnimationFrame(drawPulse);
+  }
+
+  pulseFrame = requestAnimationFrame(drawPulse);
+}
