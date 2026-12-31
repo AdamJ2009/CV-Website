@@ -183,3 +183,46 @@ body { line-height: 1.65; background: #fff; }
       #fff 54%,
       #adadad 85%);
   }
+
+  $logo-blue: #0000ad;
+  $logo-red: #ad0000;
+  $logo-green: #00ad00;
+  $rgb-gradient: linear-gradient(to right, $logo-blue 33%, $logo-red 33% 66%, $logo-green 66%);
+  
+  .site-footer {
+    position: relative;
+    text-align: center;
+    font-size: 14px;
+    padding-block: 24px;
+    padding-inline: 76px; /* keeps text clear of corner logos on narrow screens */
+  
+    /* Thin RGB bar on the top of the footer */
+    border-top: 2px solid;
+    border-image: $rgb-gradient 1;
+  
+    /* Thick RGB bar on the bottom of the footer */
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 6px; /* adjust thickness as desired */
+      background: $rgb-gradient;
+      pointer-events: none;
+    }
+  
+    /* Left transparent logo */
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 24px;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      background: url("/assets/Logo-Banner(24x16)-Transparent Badge.png") center / contain no-repeat;
+      pointer-events: none;
+    }
+  }
+  
