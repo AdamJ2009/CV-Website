@@ -28,12 +28,11 @@ if (box) {
 
     // box corner, then: edge midpoint, screen corner, edge midpoint
     const fans = [
-      [[L, T], [[0, H / 2], [0, 0], [W / 2, 0]]],
-      [[R, T], [[W / 2, 0], [W, 0], [W, H / 2]]],
-      [[R, B], [[W, H / 2], [W, H], [W / 2, H]]],
-      [[L, B], [[W / 2, H], [0, H], [0, H / 2]]]
-    ].map(([from, ends]) => ({ from, ends }));
-
+        [[L, T], [[0, H], [0, H / 2], [0, 0], [W / 2, 0], [W, 0]]],
+        [[R, T], [[0, 0], [W / 2, 0], [W, 0], [W, H / 2], [W, H]]],
+        [[R, B], [[W, 0], [W, H / 2], [W, H], [W / 2, H], [0, H]]],
+        [[L, B], [[W, H], [W / 2, H], [0, H], [0, H / 2], [0, 0]]]
+      ].map(([from, ends]) => ({ from, ends }));
     const waves = [fans.flatMap(f => f.ends.map(end => [f.from, end]))];
 
     let more = true;
@@ -55,6 +54,15 @@ if (box) {
       more = wave.length > 0;
       if (more) waves.push(wave);
     }
+    // join mirrored intermediate points across each half circle
+    const chords = [];
+    fans.forEach(({ ends }) => {
+        const last = ends.length - 1;
+        for (let i = 1; i < last / 2; i++) {
+        chords.push([ends[i], ends[last - i]]);
+        }
+    });
+    waves.push(chords);
 
     let n = 0, begin;
     function animate(now) {
