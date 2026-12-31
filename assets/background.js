@@ -1,3 +1,5 @@
+const GAP = 200;  // maximum distance between line ends, in pixels
+const TIME = 500; // milliseconds per wave
 
 const area = document.querySelector('.page-content');
 const box = area && area.querySelector('.wrapper');
@@ -7,14 +9,15 @@ if (box) {
   canvas.style.cssText = 'position:absolute;top:0;left:0;pointer-events:none';
   area.prepend(canvas);
   const ctx = canvas.getContext('2d');
-  const BOUNCES = 8, SPEED = 6;
   let frame, lastSize;
+
+  const middle = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const length = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 
   function start() {
     const W = area.clientWidth, H = area.clientHeight;
-    const size = `${W},${H}`;
-    if (size === lastSize) return;
-    lastSize = size;
+    if (`${W},${H}` === lastSize) return;
+    lastSize = `${W},${H}`;
     cancelAnimationFrame(frame);
     canvas.width = W;
     canvas.height = H;
@@ -23,61 +26,54 @@ if (box) {
     const L = box.offsetLeft, T = box.offsetTop;
     const R = L + box.offsetWidth, B = T + box.offsetHeight;
 
-    // box corner, page corner, edge centre
-    const lines = [
-      [L, T, 0, 0, W / 2, 0],
-      [R, T, W, 0, W, H / 2],
-      [R, B, W, H, W / 2, H],
-      [L, B, 0, H, 0, H / 2]
-    ].flatMap(([x, y, cx, cy, mx, my]) => [
-      { x, y, target: [cx, cy], left: BOUNCES },
-      { x, y, target: [mx, my], left: BOUNCES }
-    ]);
+    // box corner, then: edge midpoint, screen corner, edge midpoint
+    const fans = [
+      [[L, T], [[0, H / 2], [0, 0], [W / 2, 0]]],
+      [[R, T], [[W / 2, 0], [W, 0], [W, H / 2]]],
+      [[R, B], [[W, H / 2], [W, H], [W / 2, H]]],
+      [[L, B], [[W / 2, H], [0, H], [0, H / 2]]]
+    ].map(([from, ends]) => ({ from, ends }));
 
-    function step(l) {
-      let nx, ny;
-      if (l.target) {
-        const dx = l.target[0] - l.x, dy = l.target[1] - l.y;
-        const d = Math.hypot(dx, dy);
-        if (d <= SPEED) {
-          [nx, ny] = l.target;
-          l.target = null;
-          const a = Math.random() * Math.PI * 2;
-          l.vx = Math.cos(a) * SPEED;
-          l.vy = Math.sin(a) * SPEED;
-        } else {
-          nx = l.x + dx / d * SPEED;
-          ny = l.y + dy / d * SPEED;
+    const waves = [fans.flatMap(f => f.ends.map(end => [f.from, end]))];
+
+    let more = true;
+    while (more) {
+      const wave = [];
+      fans.forEach(f => {
+        const ends = [f.ends[0]];
+        for (let i = 1; i < f.ends.length; i++) {
+          const a = f.ends[i - 1], b = f.ends[i];
+          if (length(a, b) > GAP) {
+            const m = middle(a, b);
+            ends.push(m);
+            wave.push([f.from, m]);
+          }
+          ends.push(b);
         }
-      } else {
-        nx = l.x + l.vx;
-        ny = l.y + l.vy;
-        let hit = false;
-        if (nx < 0 || nx > W) { l.vx *= -1; nx = Math.max(0, Math.min(W, nx)); hit = true; }
-        if (ny < 0 || ny > H) { l.vy *= -1; ny = Math.max(0, Math.min(H, ny)); hit = true; }
-        if (nx > L && nx < R && ny > T && ny < B) {
-          if (l.x <= L || l.x >= R) { l.vx *= -1; nx = l.x; }
-          else { l.vy *= -1; ny = l.y; }
-          hit = true;
-        }
-        if (hit) l.left--;
-      }
+        f.ends = ends;
+      });
+      more = wave.length > 0;
+      if (more) waves.push(wave);
+    }
+
+    let n = 0, begin;
+    function animate(now) {
+      begin ??= now;
+      const t = Math.min(1, (now - begin) / TIME);
+      ctx.clearRect(0, 0, W, H);
       ctx.beginPath();
-      ctx.moveTo(l.x, l.y);
-      ctx.lineTo(nx, ny);
+      waves.slice(0, n + 1).forEach((wave, i) => {
+        const p = i < n ? 1 : t;
+        wave.forEach(([a, b]) => {
+          ctx.moveTo(...a);
+          ctx.lineTo(a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p);
+        });
+      });
       ctx.stroke();
-      l.x = nx;
-      l.y = ny;
+      if (t === 1) { n++; begin = undefined; }
+      if (n < waves.length) frame = requestAnimationFrame(animate);
     }
-
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function animate() {
-      const active = lines.filter(l => l.left > 0);
-      active.forEach(step);
-      if (active.length && !still) frame = requestAnimationFrame(animate);
-      else if (active.length) animate();
-    }
-    animate();
+    frame = requestAnimationFrame(animate);
   }
 
   new ResizeObserver(start).observe(area);
