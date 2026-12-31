@@ -62,8 +62,38 @@ body { line-height: 1.65; background: #fff; }
   img, video, iframe { max-width: 100%; }
   iframe { border: 0; border-radius: 6px; }
 }
-
-.site-footer { text-align: center; font-size: 14px; }
+.site-footer {
+    position: relative;
+    text-align: center;
+    font-size: 14px;
+    border-top: 1px solid #e5e7eb; /* matches .site-header's bottom bar */
+  
+    /* Optional: use this instead if you want the 3-color RGB gradient bar */
+    // border-top: 5px solid;
+    // border-image: linear-gradient(to right,
+    //   $logo-blue 33%, $logo-red 33% 66%, $logo-green 66%) 1;
+  
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      background: url("/assets/Logo-Banner(24x16)-Transparent Badge.png") center / contain no-repeat;
+      pointer-events: none;
+    }
+  
+    &::before {
+      left: 24px;
+    }
+  
+    &::after {
+      right: 24px;
+    }
+  }
+  
 
 .page-content {
     .post-title { font-size: 34px; }
