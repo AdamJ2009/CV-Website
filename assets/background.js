@@ -8,7 +8,7 @@ const box = area && area.querySelector('.wrapper');
 
 if (box) {
   const canvas = document.createElement('canvas');
-  canvas.style.cssText = 'position:absolute;top:0;left:0;pointer-events:none';
+  canvas.style.cssText = 'position:absolute;top:0;left:0;pointer-events:none;z-index:0';
   area.prepend(canvas);
   const ctx = canvas.getContext('2d');
   let frame, pulseFrame, lastSize;
@@ -81,12 +81,13 @@ if (box) {
     waves.push(chords);
 
     const allLines = waves.flat();
+    const rayLines = fans.flatMap(f => f.ends.map(end => [f.from, end]));
 
     function startPulse() {
       cancelAnimationFrame(pulseFrame);
-      if (!allLines.length) return;
+      if (!rayLines.length) return;
 
-      let active = pickFour(allLines);
+      let active = pickFour(rayLines);
       let pulseStart;
 
       function drawPulse(now) {
@@ -94,7 +95,7 @@ if (box) {
         const t = Math.min(1, (now - pulseStart) / PULSE_MS);
         const strength = Math.sin(t * Math.PI);
 
-        // Base lines
+        // Base lines (rays + chords)
         ctx.clearRect(0, 0, W, H);
         ctx.strokeStyle = '#adadad';
         ctx.lineWidth = 1;
@@ -105,7 +106,7 @@ if (box) {
         }
         ctx.stroke();
 
-        // 4 colored pulsing lines
+        // 4 colored pulsing rays
         ctx.save();
         ctx.lineCap = 'round';
         for (const { seg: [a, b], color } of active) {
@@ -120,7 +121,7 @@ if (box) {
         ctx.restore();
 
         if (t >= 1) {
-          active = pickFour(allLines);
+          active = pickFour(rayLines);
           pulseStart = now;
         }
         pulseFrame = requestAnimationFrame(drawPulse);
